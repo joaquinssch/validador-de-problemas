@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Modo oscuro (por defecto) */
+  :root {
+    --surface: 15 17 21; /* casi negro */
+    --surface-muted: 22 25 31;
+    --surface-elevated: 30 34 42;
+    --ink: 237 240 245;
+    --ink-muted: 160 167 180;
+    --ink-faint: 110 118 132;
+    --line: 42 47 57;
+    --brand: 99 102 241; /* indigo */
+    --brand-soft: 67 56 202;
+    color-scheme: dark;
+  }
+
+  /* Modo claro */
+  .light {
+    --surface: 248 249 251;
+    --surface-muted: 240 242 246;
+    --surface-elevated: 255 255 255;
+    --ink: 24 28 36;
+    --ink-muted: 88 96 110;
+    --ink-faint: 140 148 162;
+    --line: 222 226 233;
+    --brand: 79 70 229;
+    --brand-soft: 199 210 254;
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased;
+  }
+
+  * {
+    border-color: rgb(var(--line));
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface-muted;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm
+      text-ink placeholder:text-ink-faint outline-none
+      focus:border-brand focus:ring-1 focus:ring-brand transition-colors;
+  }
+  .label {
+    @apply block text-xs font-medium text-ink-muted mb-1.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2
+      text-sm font-medium transition-colors disabled:opacity-50
+      disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-ink hover:bg-surface-elevated;
+  }
+  .btn-subtle {
+    @apply btn bg-surface-elevated text-ink-muted hover:text-ink;
+  }
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 9999px;
+}
