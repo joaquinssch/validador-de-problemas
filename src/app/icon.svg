@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#0a0a0a"/>
+  <!-- Avión facetado (low-poly) apuntando hacia arriba -->
+  <!-- T=ápice, L/R=puntas de ala, N=muesca inferior, A/B=quiebres internos -->
+  <polygon points="32,7 18,41 32,47" fill="#9a9a9a"/>
+  <polygon points="32,7 46,41 32,47" fill="#6f6f6f"/>
+  <polygon points="32,7 6,56 18,41" fill="#7d7d7d"/>
+  <polygon points="18,41 6,56 32,47" fill="#545454"/>
+  <polygon points="32,7 58,56 46,41" fill="#8a8a8a"/>
+  <polygon points="46,41 58,56 32,47" fill="#474747"/>
+</svg>
